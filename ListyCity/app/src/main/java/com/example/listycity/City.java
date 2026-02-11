@@ -7,20 +7,40 @@ package com.example.listycity;
 public class City implements Comparable<City> {
     private String city;
     private String province;
-    City(String city, String province){
+
+    City(String city, String province) {
         this.city = city;
         this.province = province;
     }
-    String getCityName(){
+
+    /**
+     * Retrieves city name
+     * @return
+     * Returns name string stored in the object
+     */
+    String getCityName() {
         return this.city;
     }
-    String getProvinceName(){
+
+    /**
+     * Retrieves city province
+     * @return
+     * Returns province string stored in the object
+     */
+    String getProvinceName() {
         return this.province;
     }
 
+    /**
+     * Compares one city to another
+     * @param o
+     * Provided city for comparison
+     * @return
+     * Returns comparision of city names
+     */
     @Override
     public int compareTo(City o) {
         City city = (City) o;
-        return this.city.compareTo(city.getCityName());
+        return this.city.compareTo(city.getCityName()); // this.city refers to the city name
     }
 }

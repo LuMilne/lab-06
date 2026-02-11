@@ -12,7 +12,7 @@ public class CityList {
     private List<City> cities = new ArrayList<>();
 
     /**
-     * Adds provided city to the list if it does not already exist.
+     * Adds provided city to the list if it does not already exist
      * @param city
      * This is a candidate city
      */
@@ -39,8 +39,14 @@ public class CityList {
      * This is the target city
      */
     public void delete(City city) {
-        if(!cities.contains(city)) {
-            throw new IllegalArgumentException("City " + city.getCityName() + " dies not exist and cannot be deleted");
+        boolean check = false;
+        for (int i = 0; i < cities.size(); i++) {
+            if(cities.get(i).getProvinceName() == city.getProvinceName() && cities.get(i).getCityName() == city.getCityName()) {
+                check = true;
+            }
+        }
+        if(/*!cities.contains(city)*/!check) {
+            throw new IllegalArgumentException("City " + city.getCityName() + " does not exist and cannot be deleted");
         }
         cities.remove(city);
     }
@@ -52,7 +58,13 @@ public class CityList {
      * This states whether or not the city exists in the list
      */
     public boolean hasCity(City city) {
-        return cities.contains(city);
+        boolean check = false;
+        for (int i = 0; i < cities.size(); i++) {
+            if(cities.get(i).getProvinceName() == city.getProvinceName() && cities.get(i).getCityName() == city.getCityName()) {
+                check = true;
+            }
+        }
+        return check;
     }
 
     /**

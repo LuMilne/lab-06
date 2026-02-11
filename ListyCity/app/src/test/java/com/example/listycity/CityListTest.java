@@ -38,13 +38,17 @@ public class CityListTest {
     }
 
     @Test
-    public void testGetCities() {
+    void testGetCities() {
         CityList cityList = mockCityList();
-        assertEquals(1,cityList.getCities().size());
-        City city = new City("Nelson", "British Columbia");
+        // This line checks if the first city in the cityList (retrieved by cityList.getCities().get(0))
+        // is the same as the city returned by mockCity()
+        assertEquals(0, mockCity().compareTo(cityList.getCities().get(0)));
+        // This pushes down the original city
+        City city = new City("Charlottetown", "Prince Edward Island");
         cityList.add(city);
-        assertEquals(0,city.compareTo(cityList.getCities().get(0)));
-        assertEquals(0,mockCity().compareTo(cityList.getCities().get(1)));
+        // Now the original city should be at position 1
+        assertEquals(0, city.compareTo(cityList.getCities().get(0)));
+        assertEquals(0, mockCity().compareTo(cityList.getCities().get(1)));
     }
 
     // the following methods are added personally
@@ -54,11 +58,12 @@ public class CityListTest {
         // Check for exception
         City wrongCity = new City("Nelson", "British Columbia");
         assertThrows(IllegalArgumentException.class, () -> {
-            cityList.add(wrongCity);
+            cityList.delete(wrongCity);
         });
         // Check for successful case
-        cityList.delete(mockCity());
-        assertEquals(0,cityList.getCities().size());
+        cityList.add(wrongCity);
+        cityList.delete(wrongCity);
+        assertEquals(1,cityList.getCities().size());
     }
 
     @Test
