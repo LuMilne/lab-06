@@ -33,8 +33,8 @@ android {
     }
 }
 
+
 dependencies {
-    implementation(files("C:\\Users\\lukey\\AppData\\Local\\Android\\Sdk\\platforms\\android-36\\android.jar"))
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -42,4 +42,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.0.1")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.0.1")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.0.1")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.0.1")
 }
